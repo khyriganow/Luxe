@@ -32,10 +32,34 @@ jobs:
         with:
           node-version: 22
 
+      
       - name: Build
         run: |
+          cat > package.json <<'EOF'
+          {
+            "name": "luxe-fashion-concept",
+            "private": true,
+            "version": "1.0.0",
+            "type": "module",
+            "scripts": {
+              "dev": "vite",
+              "build": "vite build",
+              "preview": "vite preview"
+            },
+            "dependencies": {
+              "react": "^19.1.0",
+              "react-dom": "^19.1.0",
+              "lucide-react": "^0.468.0"
+            },
+            "devDependencies": {
+              "@vitejs/plugin-react": "5.0.4",
+              "vite": "7.1.12"
+            }
+          }
+          EOF
           npm install
           npm run build
+
 
       - uses: actions/upload-pages-artifact@v3
         with:
